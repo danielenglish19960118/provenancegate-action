@@ -1,0 +1,38 @@
+name: ProvenanceGate — AI Code Provenance & Review Gate
+description: Scan changed files for declared AI-generated markers, human-review markers, secret-like strings and sensitive paths. Fails on BLOCK.
+author: DanielVerse
+branding:
+  icon: shield
+  color: teal
+inputs:
+  files:
+    description: Space-separated file paths to scan (default all tracked source files via git ls-files)
+    required: false
+    default: ''
+  api-url:
+    description: ProvenanceGate API base URL
+    required: false
+    default: https://provenancegate-api.dlddb23698pupiltaiwanese.workers.dev
+  rapidapi-key:
+    description: RapidAPI key (only when api-url is the RapidAPI proxy)
+    required: false
+    default: ''
+  fail-on:
+    description: Verdict that fails the job (BLOCK or WARN)
+    required: false
+    default: BLOCK
+outputs:
+  verdict:
+    description: Overall verdict PASS, WARN or BLOCK
+    value: ${{ steps.scan.outputs.verdict }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        PG_FILES: ${{ inputs.files }}
+        PG_API_URL: ${{ inputs.api-url }}
+        PG_RAPIDAPI_KEY: ${{ inputs.rapidapi-key }}
+        PG_FAIL_ON: ${{ inputs.fail-on }}
+      run: node "${{ github.action_path }}/scan.mjs"
