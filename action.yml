@@ -1,9 +1,9 @@
 name: ProvenanceGate — AI Code Provenance & Review Gate
-description: Scan changed files for declared AI-generated markers, human-review markers, secret-like strings and sensitive paths. Fails on BLOCK.
+description: Scan changed files for declared AI-generated markers, human-review markers and secret-like strings.
 author: DanielVerse
 branding:
   icon: shield
-  color: teal
+  color: green
 inputs:
   files:
     description: Space-separated file paths to scan (default all tracked source files via git ls-files)
