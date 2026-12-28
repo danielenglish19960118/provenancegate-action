@@ -36,6 +36,8 @@ jobs:
 
 The Action is free. API usage on RapidAPI: Basic free 100 requests, Pro $49 for 5,000, Ultra $149 for 25,000, Mega $499 for 100,000.
 
+Also listed on API.market: [ProvenanceGate API - AI-generated code checker](https://api.market/store/turtleenglish/provenancegate-api) - Free $0/month for 100 requests, Starter $49 for 5,000, Growth $149 for 25,000, Scale $499 for 100,000.
+
 ## Honest limits
 
 ProvenanceGate detects declared markers. It cannot prove unmarked code is human-written and cannot catch AI code with no marker. It is not legal advice and not a compliance certification. The evidence ledger is tamper-evident, not third-party notarization.
